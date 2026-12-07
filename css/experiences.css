@@ -1,4 +1,3 @@
-
 /* =========================================
    1. ROOT VARIABLES & RESET
 ========================================= */
@@ -445,8 +444,6 @@ h1 span {
   align-items: stretch;
 }
 
-/* Every activity card has the same size and structure */
-
 .activity-card {
   min-width: 0;
   display: flex;
@@ -465,8 +462,6 @@ h1 span {
   border-color: rgba(133, 37, 198, 0.35);
   box-shadow: 0 18px 40px rgba(40, 18, 55, 0.09);
 }
-
-/* Same image dimensions for all nine activity cards */
 
 .activity-image {
   position: relative;
@@ -533,8 +528,6 @@ h1 span {
   line-height: 1.85;
 }
 
-/* Do not make one card wider than the others */
-
 .activity-card.activity-large,
 .activity-card.activity-wide {
   grid-column: auto;
@@ -550,47 +543,48 @@ h1 span {
 
 /* =========================================
    7. STAY & DINE
+   One descriptive card + image-only cards
 ========================================= */
-
-.stay-dine-section {
-  background: #ffffff;
-}
 
 .stay-dine-grid {
   max-width: var(--container);
-  margin: auto;
+  margin: 0 auto;
+  padding: 100px 6%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  grid-auto-rows: 235px;
+  gap: 22px;
+  background: #ffffff;
 }
 
-.stay-card {
+/* The only card containing descriptive text */
+
+.stay-card.stay-featured {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+  overflow: hidden;
   background: #ffffff;
   border: 1px solid var(--border);
-  transition: 0.3s ease;
 }
 
-.stay-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 35px rgba(40, 18, 55, 0.08);
-}
-
-.stay-image {
+.stay-featured .stay-image {
   position: relative;
-  height: 235px;
+  height: 260px;
+  flex-shrink: 0;
   overflow: hidden;
   background: var(--soft);
 }
 
-.stay-image img {
+.stay-featured .stay-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
 
-.stay-card:hover .stay-image img {
+.stay-featured:hover .stay-image img {
   transform: scale(1.05);
 }
 
@@ -606,27 +600,40 @@ h1 span {
   letter-spacing: 1px;
 }
 
-.stay-info {
-  padding: 24px;
+.stay-featured .stay-info {
+  padding: 28px;
 }
 
-.stay-info h3 {
+.stay-featured .stay-info h3 {
   margin-bottom: 13px;
-  font-size: 1.55rem;
+  font-size: 1.7rem;
 }
 
-.stay-info p {
+.stay-featured .stay-info p {
   color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.85;
+  font-size: 0.87rem;
+  line-height: 1.9;
 }
 
-.section-note {
-  max-width: var(--container);
-  margin: 28px auto 0;
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-style: italic;
+/* Image-only cards */
+
+.stay-image-card {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.stay-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.stay-image-card:hover img {
+  transform: scale(1.07);
 }
 
 /* =========================================
@@ -832,69 +839,142 @@ h1 span {
 }
 
 /* =========================================
-   11. FINAL CALL TO ACTION
+   11. WHITE CREATIVE CALL TO ACTION
 ========================================= */
 
 .experience-cta {
   position: relative;
-  min-height: 480px;
-  padding: 100px 8%;
-  display: flex;
+  max-width: 1200px;
+  min-height: 520px;
+  margin: 80px auto;
+  padding: 70px 6%;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
   align-items: center;
+  gap: 70px;
   overflow: hidden;
   isolation: isolate;
-  background: #17121d;
+  background: #ffffff;
+  color: var(--text);
+}
+
+/* Decorative purple shape behind the content */
+
+.cta-decoration {
+  position: absolute;
+  z-index: -1;
+  top: -170px;
+  left: -170px;
+  width: 390px;
+  height: 390px;
+  border: 1px solid rgba(133, 37, 198, 0.13);
+  border-radius: 50%;
+}
+
+.cta-decoration::before,
+.cta-decoration::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgba(133, 37, 198, 0.12);
+  border-radius: 50%;
+}
+
+.cta-decoration::before {
+  inset: 35px;
+}
+
+.cta-decoration::after {
+  inset: 75px;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+}
+
+.cta-content .section-label {
+  color: var(--purple);
+}
+
+.cta-content h2 {
+  margin: 20px 0;
+  color: var(--text);
+  font-size: clamp(2.7rem, 4.5vw, 4.2rem);
+  line-height: 1.12;
+}
+
+.cta-content h2 em {
+  color: var(--purple);
+}
+
+.cta-content p {
+  max-width: 480px;
+  margin-bottom: 30px;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.9;
+}
+
+.cta-content .primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  padding: 15px 23px;
+  background: var(--purple);
   color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.cta-content .primary-button:hover {
+  background: var(--purple-light);
+  transform: translateY(-3px);
+}
+
+/* CTA image frame */
+
+.cta-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  min-width: 0;
+  overflow: visible;
+}
+
+.cta-image-wrap::before {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  top: 18px;
+  right: -18px;
+  bottom: -18px;
+  left: 18px;
+  border: 2px solid var(--purple);
 }
 
 .cta-image {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.cta-overlay {
+.cta-image-caption {
   position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(10, 6, 15, 0.88),
-    rgba(10, 6, 15, 0.35)
-  );
-}
-
-.cta-content {
-  max-width: 650px;
-}
-
-.cta-content .section-label {
-  color: #d7b2fa;
-}
-
-.cta-content h2 {
-  margin: 18px 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 35px 20px 18px;
   color: #ffffff;
-  font-size: clamp(2.5rem, 5vw, 4.2rem);
-}
-
-.cta-content h2 em {
-  color: #c78aff;
-}
-
-.cta-content p {
-  max-width: 510px;
-  margin-bottom: 28px;
-  color: #e5dfe9;
-  font-size: 0.92rem;
-  line-height: 1.9;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
 }
 
 /* =================================
-   WONCHI PREMIUM FOOTER
+   12. WONCHI PREMIUM FOOTER
 ================================= */
 
 .wonchi-footer {
@@ -928,14 +1008,11 @@ h1 span {
   gap: 65px;
 }
 
-/* Brand */
-
 .footer-logo {
   display: inline-flex;
   align-items: center;
   gap: 12px;
   color: white;
-  text-decoration: none;
   font-family: "Playfair Display", serif;
   font-size: 25px;
   font-weight: 700;
@@ -973,8 +1050,6 @@ h1 span {
   font-weight: 700;
 }
 
-/* Explore */
-
 .footer-explore h3,
 .footer-location h3 {
   margin-bottom: 20px;
@@ -1003,7 +1078,6 @@ h1 span {
   margin-bottom: 13px;
   color: #aaa2af;
   font-size: 13px;
-  text-decoration: none;
   transition: 0.3s;
 }
 
@@ -1011,8 +1085,6 @@ h1 span {
   color: #c17aff;
   transform: translateX(5px);
 }
-
-/* Location */
 
 .footer-location > p {
   margin-bottom: 14px;
@@ -1038,7 +1110,7 @@ h1 span {
   margin-top: 14px;
   color: #c17aff;
   font-size: 12px;
-  text-decoration: none;
+  transition: color 0.25s ease;
 }
 
 .footer-map-link span {
@@ -1048,8 +1120,6 @@ h1 span {
 .footer-map-link:hover {
   color: white;
 }
-
-/* Bottom */
 
 .footer-bottom {
   max-width: 1200px;
@@ -1069,51 +1139,11 @@ h1 span {
 }
 
 .footer-bottom a {
-  text-decoration: none;
   transition: 0.3s;
 }
 
 .footer-bottom a:hover {
   color: #c17aff;
-}
-
-/* Responsive */
-
-@media (max-width: 850px) {
-  .footer-container {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-  }
-
-  .footer-location {
-    grid-column: 1 / -1;
-    max-width: 500px;
-  }
-}
-
-@media (max-width: 550px) {
-  .wonchi-footer {
-    padding: 40px 7% 20px;
-  }
-
-  .footer-container {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .footer-location {
-    grid-column: auto;
-  }
-
-  .footer-map {
-    height: 170px;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
-    gap: 12px;
-  }
 }
 
 /* =========================================
@@ -1145,9 +1175,18 @@ h1 span {
     padding: 90px 5%;
   }
 
-  .activities-grid,
+  .activities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .stay-dine-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 220px;
+    padding: 80px 5%;
+  }
+
+  .stay-card.stay-featured {
+    grid-row: span 2;
   }
 
   .community-description {
@@ -1160,6 +1199,25 @@ h1 span {
 
   .gallery-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .experience-cta {
+    gap: 45px;
+    padding: 70px 5%;
+  }
+
+  .cta-image-wrap {
+    height: 340px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-location {
+    grid-column: 1 / -1;
+    max-width: 500px;
   }
 }
 
@@ -1259,8 +1317,7 @@ h1 span {
     font-size: 2.6rem;
   }
 
-  .activities-grid,
-  .stay-dine-grid {
+  .activities-grid {
     grid-template-columns: 1fr;
     gap: 22px;
   }
@@ -1275,6 +1332,31 @@ h1 span {
 
   .activity-info h3 {
     font-size: 1.5rem;
+  }
+
+  /* Stay & Dine: featured description first, then image cards */
+
+  .stay-dine-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    gap: 18px;
+    padding: 65px 6%;
+  }
+
+  .stay-card.stay-featured {
+    grid-row: auto;
+  }
+
+  .stay-featured .stay-image {
+    height: 240px;
+  }
+
+  .stay-featured .stay-info {
+    padding: 25px;
+  }
+
+  .stay-image-card {
+    height: 230px;
   }
 
   .community-feature {
@@ -1334,27 +1416,53 @@ h1 span {
     gap: 18px;
   }
 
+  /* White CTA stacks on mobile */
+
   .experience-cta {
-    min-height: 450px;
-    padding: 75px 7%;
+    min-height: auto;
+    margin: 45px 0;
+    padding: 65px 7%;
+    grid-template-columns: 1fr;
+    gap: 45px;
   }
 
   .cta-content h2 {
     font-size: 2.7rem;
   }
 
-  .footer-top {
-    align-items: flex-start;
-    flex-direction: column;
+  .cta-image-wrap {
+    height: 280px;
+    margin-right: 12px;
   }
 
-  .footer-links {
-    gap: 15px;
+  .cta-image-wrap::before {
+    top: 12px;
+    right: -12px;
+    bottom: -12px;
+    left: 12px;
+  }
+
+  .wonchi-footer {
+    padding: 40px 7% 20px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .footer-location {
+    grid-column: auto;
+  }
+
+  .footer-map {
+    height: 170px;
   }
 
   .footer-bottom {
     flex-direction: column;
-    gap: 10px;
+    text-align: center;
+    gap: 12px;
   }
 }
 
@@ -1381,5 +1489,13 @@ h1 span {
 
   .gallery-grid {
     grid-auto-rows: 135px;
+  }
+
+  .stay-image-card {
+    height: 190px;
+  }
+
+  .cta-content h2 {
+    font-size: 2.35rem;
   }
 }
