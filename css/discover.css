@@ -869,35 +869,27 @@ h2 em {
 
 /* MOBILE */
 
-@media (max-width: 760px) {
+@media (max-width: 680px) {
+ 
+
   .site-header {
-    flex-wrap: wrap;
-    gap: 14px;
-    padding: 16px 6%;
+    position: relative;
+    padding: 15px 6%;
   }
 
   .main-nav {
-    display: flex;
     order: 3;
-    flex: 0 0 100%;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 8px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    white-space: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 20px;
   }
 
   .main-nav a {
-    font-size: 11px;
-    padding: 5px 0;
+    flex-shrink: 0;
+    padding: 10px 0;
   }
 
-  .site-header > .visit-button,
-  .menu-toggle {
-    display: none;
-  }
-}
     .discover-intro {
         padding: 45px 6% 30px;
     }
