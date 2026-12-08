@@ -727,7 +727,7 @@ figure {
   .menu-toggle {
     display: none;
   }
-}
+
 
 @media (max-width: 380px) {
   .main-nav {
