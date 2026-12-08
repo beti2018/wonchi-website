@@ -21,6 +21,8 @@ body {
 
 /* Navigation */
 .site-header {
+     position: sticky;
+     top: 0;
     min-height: 82px;
     padding: 0 8%;
     display: flex;
@@ -53,6 +55,9 @@ body {
 .main-nav a:hover,
 .main-nav a.active {
     color: #c17aff;
+}
+.main-nav a.active {
+    border-bottom: 2px solid #c17aff;
 }
 
 /* Contact hero */

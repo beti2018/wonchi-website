@@ -36,6 +36,9 @@ video {
 
 /* Navigation */
 .site-header {
+   position: sticky;
+   top: 0;
+   z-index: 10;
   width: 100%;
   min-height: 80px;
   padding: 15px 6%;
@@ -89,6 +92,9 @@ video {
 .main-nav a:hover,
 .main-nav a.active {
   color: #c17aff;
+}
+.main-nav a.active {
+    border-bottom: 2px solid #c17aff;
 }
 
 .visit-button,

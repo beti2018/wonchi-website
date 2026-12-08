@@ -124,7 +124,10 @@ h2 em {
 
 .main-nav a:hover,
 .main-nav a.active {
-  color: #fff;
+  color: #c17aff;
+}
+.main-nav a.active {
+    border-bottom: 2px solid #c17aff;
 }
 
 .visit-button {
