@@ -20,9 +20,7 @@ body {
 }
 
 /* Navigation */
-
 .site-header {
-    width: 100%;
     min-height: 82px;
     padding: 0 8%;
     display: flex;
@@ -49,7 +47,7 @@ body {
     color: #d5cedb;
     text-decoration: none;
     font-size: 14px;
-    transition: 0.3s;
+    transition: color 0.3s;
 }
 
 .main-nav a:hover,
@@ -57,13 +55,12 @@ body {
     color: #c17aff;
 }
 
-/* Contact Hero */
-
+/* Contact hero */
 .contact-hero {
     padding: 75px 8%;
     background:
         linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)),
-        url("../images/wonchi-lake3.png") center / cover;
+        url("../images/wonchi-lake3.png") center / cover no-repeat;
 }
 
 .contact-content {
@@ -71,19 +68,18 @@ body {
     margin: auto;
     display: grid;
     grid-template-columns: 1fr 0.9fr;
-    gap: 85px;
     align-items: center;
+    gap: 85px;
 }
 
-/* Left Side — Text Over Background Image */
-
+/* Contact information */
 .contact-intro {
     max-width: 520px;
-    color: #ffffff;
+    color: white;
 }
 
 .contact-intro .eyebrow {
-    color: #ffffff;
+    color: white;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2.5px;
@@ -92,11 +88,10 @@ body {
 
 .contact-intro h1 {
     margin: 22px 0;
-    color: #ffffff;
+    color: white;
     font-family: "Playfair Display", serif;
-    font-size: clamp(45px, 5vw, 68px);
+    font-size: clamp(40px, 5vw, 64px);
     line-height: 1.12;
-    font-weight: 700;
     text-shadow: 0 3px 8px rgba(0, 0, 0, 0.9);
 }
 
@@ -105,11 +100,11 @@ body {
 }
 
 .contact-intro > p {
-    color: #ffffff;
+    max-width: 470px;
+    color: white;
     font-size: 15px;
     font-weight: 700;
     line-height: 1.9;
-    max-width: 470px;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
 }
 
@@ -131,29 +126,28 @@ body {
     flex-shrink: 0;
     display: grid;
     place-items: center;
+    border-radius: 50%;
     background: #f4eafa;
     color: var(--purple);
-    border-radius: 50%;
     font-size: 21px;
 }
 
 .contact-item h3 {
-    color: #ffffff;
+    margin-bottom: 5px;
+    color: white;
     font-size: 14px;
     font-weight: 700;
-    margin-bottom: 5px;
     text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
 }
 
 .contact-item p {
-    color: #ffffff;
+    color: white;
     font-size: 13px;
     font-weight: 700;
     text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
 }
 
-/* Form */
-
+/* Contact form */
 .contact-form-wrapper {
     padding: 42px;
     background: white;
@@ -165,12 +159,11 @@ body {
     margin-top: 13px;
     color: var(--text);
     font-family: "Playfair Display", serif;
-    font-size: 32px;
+    font-size: 30px;
 }
 
 .form-description {
-    margin-top: 10px;
-    margin-bottom: 28px;
+    margin: 10px 0 28px;
     color: var(--muted);
     font-size: 13px;
     line-height: 1.7;
@@ -204,7 +197,7 @@ body {
     color: var(--text);
     font-family: inherit;
     font-size: 13px;
-    transition: 0.3s;
+    transition: border-color 0.3s, background 0.3s;
 }
 
 .form-group input:focus,
@@ -214,8 +207,8 @@ body {
 }
 
 .form-group textarea {
-    resize: vertical;
     min-height: 125px;
+    resize: vertical;
 }
 
 .form-group input::placeholder,
@@ -226,14 +219,14 @@ body {
 .submit-button {
     width: 100%;
     padding: 16px 20px;
-    border: none;
+    border: 0;
     background: var(--purple);
     color: white;
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s;
+    transition: background 0.3s;
 }
 
 .submit-button span {
@@ -247,73 +240,22 @@ body {
 
 .form-note {
     margin-top: 18px;
-    text-align: center;
     color: var(--muted);
     font-size: 12px;
+    text-align: center;
 }
 
-/* Responsive Design */
-
-@media (max-width: 900px) {
-    .contact-content {
-        grid-template-columns: 1fr;
-        gap: 55px;
-    }
-
-    .contact-intro {
-        max-width: 650px;
-    }
-
-    .contact-form-wrapper {
-        max-width: 650px;
-        width: 100%;
-    }
-}
-
-@media (max-width: 650px) {
-    .site-header {
-        padding: 20px 6%;
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .main-nav {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px 20px;
-    }
-
-    .contact-hero {
-        padding: 55px 6%;
-    }
-
-    .contact-form-wrapper {
-        padding: 25px 20px;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .site-footer {
-        flex-direction: column;
-        text-align: center;
-    }
-}
-
-/* COMPACT WONCHI LOCATION FOOTER */
-
+/* Wonchi location footer */
 .location-footer {
-    background: #08070a;
-    color: #ffffff;
     padding: 40px 8% 18px;
+    background: #08070a;
+    color: white;
 }
 
 .location-heading {
-    text-align: center;
     max-width: 550px;
     margin: 0 auto 25px;
+    text-align: center;
 }
 
 .location-heading > span {
@@ -326,7 +268,7 @@ body {
 .location-heading h2 {
     margin: 9px 0;
     font-family: "Playfair Display", serif;
-    font-size: 30px;
+    font-size: 27px;
 }
 
 .location-heading h2 em {
@@ -344,8 +286,8 @@ body {
     margin: auto;
     display: grid;
     grid-template-columns: 0.7fr 1.3fr;
-    gap: 20px;
     align-items: center;
+    gap: 20px;
 }
 
 .location-info {
@@ -353,11 +295,11 @@ body {
 }
 
 .location-icon {
-    display: grid;
-    place-items: center;
     width: 38px;
     height: 38px;
     margin-bottom: 14px;
+    display: grid;
+    place-items: center;
     border-radius: 50%;
     background: #21132d;
     color: #c17aff;
@@ -365,29 +307,30 @@ body {
 }
 
 .location-info h3 {
-    font-family: "Playfair Display", serif;
-    font-size: 20px;
     margin-bottom: 7px;
+    font-family: "Playfair Display", serif;
+    font-size: 19px;
 }
 
 .location-info p {
+    margin-bottom: 17px;
     color: #b9b1c0;
     font-size: 12px;
-    margin-bottom: 17px;
+    line-height: 1.6;
 }
 
 .directions-button {
     display: inline-block;
     padding: 10px 16px;
-    background: #8525c6;
+    background: var(--purple);
     color: white;
     text-decoration: none;
     font-size: 12px;
-    transition: 0.3s;
+    transition: background 0.3s;
 }
 
 .directions-button:hover {
-    background: #a52cff;
+    background: var(--purple-light);
 }
 
 .location-map {
@@ -406,10 +349,10 @@ body {
     max-width: 950px;
     margin: 25px auto 0;
     padding-top: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.13);
     display: flex;
     justify-content: space-between;
     gap: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
     color: #aaa2af;
     font-size: 11px;
 }
@@ -419,13 +362,75 @@ body {
     text-decoration: none;
 }
 
+/* Tablet */
+@media (max-width: 900px) {
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .contact-intro,
+    .contact-form-wrapper {
+        max-width: 650px;
+        width: 100%;
+    }
+
+    .location-content {
+        grid-template-columns: 1fr 1.2fr;
+        gap: 15px;
+    }
+
+    .location-info {
+        padding: 10px;
+    }
+}
+
+/* Mobile */
 @media (max-width: 650px) {
+    .site-header {
+        padding: 20px 6%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .main-nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px 20px;
+    }
+
+    .contact-hero {
+        padding: 45px 6%;
+    }
+
+    .contact-intro h1 {
+        font-size: 38px;
+    }
+
+    .contact-details {
+        margin-top: 30px;
+        gap: 20px;
+    }
+
+    .contact-form-wrapper {
+        padding: 25px 20px;
+    }
+
+    .contact-form-wrapper h2 {
+        font-size: 27px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
     .location-footer {
         padding: 35px 6% 18px;
     }
 
     .location-heading h2 {
-        font-size: 25px;
+        font-size: 24px;
     }
 
     .location-content {

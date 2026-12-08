@@ -1,204 +1,167 @@
 :root {
-  --page-bg: #ffffff;
-  --surface: #f7f4fa;
-  --surface-light: #eee8f4;
-  --text: #211a27;
-  --muted: #62586b;
-  --purple: #6410A8;
-  --purple-light: #7b20b8;
-  --border: rgba(35, 20, 45, 0.14);
-  --heading-font: "Playfair Display", Georgia, serif;
-  --body-font: "DM Sans", Arial, sans-serif;
+    --page: #ffffff;
+    --surface: #f7f4fa;
+    --text: #211a27;
+    --muted: #62586b;
+    --purple: #8525c6;
+    --purple-dark: #6410a8;
+    --border: rgba(35, 20, 45, 0.14);
+    --heading: "Playfair Display", Georgia, serif;
+    --body: "DM Sans", Arial, sans-serif;
 }
 
+/* GENERAL */
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
 }
 
 body {
-  background: #ffffff;
-  color: var(--text);
-  font-family: var(--body-font);
-  line-height: 1.7;
+    background: var(--page);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.7;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+    color: inherit;
+    text-decoration: none;
 }
 
 img {
-  display: block;
-  width: 100%;
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
+    display: block;
+    width: 100%;
 }
 
 .section-container {
-  width: min(1120px, 86%);
-  margin: 0 auto;
+    width: min(1120px, 86%);
+    margin: 0 auto;
 }
 
-/* =========================
-   HEADER
-========================= */
+h2 {
+    color: var(--text);
+    font-family: var(--heading);
+    font-size: clamp(38px, 4.5vw, 56px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+}
+
+h2 em {
+    color: var(--purple);
+}
+
+/* HEADER */
 
 .site-header {
-  position: absolute;
-  z-index: 20;
-  top: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 18px 7.2%;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  background: #000000;
-  color: #ffffff;
-}
-
-.brand,
-.footer-brand .logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 18px 7.2%;
+    background: #000;
+    color: #fff;
 }
 
 .brand {
-  color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
 }
 
 .brand-mark {
-  display: block;
-  width: 72px;
-  color: #ffffff;
-  flex-shrink: 0;
+    width: 65px;
+    color: #fff;
 }
 
 .brand-mark svg {
-  display: block;
-  width: 100%;
-  height: auto;
+    display: block;
+    width: 100%;
 }
 
 .brand-name {
-  color: #ffffff;
-  font-family: var(--heading-font);
-  font-size: 27px;
-  letter-spacing: 1px;
+    font-family: var(--heading);
+    font-size: 27px;
+    letter-spacing: 1px;
 }
 
 .main-nav {
-  display: flex;
-  align-items: center;
-  gap: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
 }
 
 .main-nav a {
-  position: relative;
-  padding: 8px 0;
-  color: #ffffff;
-  font-family: var(--heading-font);
-  font-size: 16px;
-  transition: color 0.2s ease;
+    padding: 8px 0;
+    color: #fff;
+    font-family: var(--heading);
+    font-size: 15px;
+    transition: color 0.2s;
 }
 
 .main-nav a:hover,
 .main-nav a.active {
-  color: #c17aff;
+    color: #c17aff;
 }
 
-.main-nav a.active::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  background: #c17aff;
-  content: "";
+.main-nav a.active {
+    border-bottom: 2px solid #c17aff;
 }
 
 .visit-button,
-.primary-button,
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  border: 1px solid var(--purple-light);
-  border-radius: 999px;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 17px;
+    border: 1px solid var(--purple);
+    border-radius: 999px;
+    background: var(--purple-dark);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.2s;
 }
 
 .visit-button {
-  padding: 12px 22px;
-  background: var(--purple);
-  color: #ffffff;
-  font-family: var(--heading-font);
-  font-size: 15px;
-  white-space: nowrap;
+    font-family: var(--heading);
+    font-size: 15px;
 }
 
 .visit-button:hover,
-.primary-button:hover,
-.text-link:hover {
-  background: #7820b9;
-  transform: translateY(-2px);
+.primary-button:hover {
+    background: #7820b9;
+    transform: translateY(-2px);
 }
 
-.menu-toggle {
-  display: none;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.menu-toggle span {
-  display: block;
-  width: 25px;
-  height: 2px;
-  margin: 5px;
-  background: #ffffff;
-}
-
-/* =========================
-   HERO
-========================= */
-
-
-/* =====================================
-   DISCOVER INTRODUCTION
-===================================== */
+/* INTRODUCTION */
 
 .discover-intro {
-    background: #ffffff;
     padding: 85px 8% 35px;
     overflow: hidden;
 }
 
 .discover-intro-container {
-    max-width: 1250px;
-    margin: auto;
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
     align-items: center;
     gap: 65px;
+    max-width: 1250px;
+    margin: auto;
 }
-
-/* INTRODUCTION TEXT */
 
 .discover-intro-text {
     padding: 20px 0;
@@ -208,23 +171,23 @@ a {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #8525c6;
+    margin-bottom: 28px;
+    color: var(--purple);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
-    margin-bottom: 28px;
 }
 
 .discover-intro-label span {
     width: 25px;
     height: 2px;
-    background: #8525c6;
+    background: var(--purple);
 }
 
 .discover-intro-text h1 {
-    margin: 0 0 25px;
+    margin-bottom: 25px;
     color: #17121d;
-    font-family: "Playfair Display", serif;
+    font-family: var(--heading);
     font-size: clamp(43px, 5vw, 67px);
     font-weight: 500;
     line-height: 1.12;
@@ -233,70 +196,53 @@ a {
 
 .discover-intro-text h1 em {
     display: block;
-    color: #8525c6;
+    color: var(--purple);
     font-weight: 500;
 }
 
 .discover-intro-lead {
+    margin-bottom: 17px;
     color: #302837;
-    font-family: "Playfair Display", serif;
+    font-family: var(--heading);
     font-size: 19px;
     line-height: 1.65;
-    margin-bottom: 17px;
 }
 
 .discover-intro-description {
+    margin-bottom: 28px;
     color: #77717c;
     font-size: 13px;
     line-height: 1.9;
-    margin-bottom: 28px;
 }
 
-/* EXPLORE LINK */
+/* SMALL, ROUNDED INTRO BUTTON */
 
-.discover-intro-link {
+.discover-intro-link , .text-link{
     display: inline-flex;
     align-items: center;
-    gap: 25px;
-    padding: 14px 19px;
-    background: #8525c6;
-    color: #ffffff;
-    text-decoration: none;
+    justify-content: center;
+    gap: 10px;
+    padding: 9px 15px;
+    border: 1px solid var(--purple);
+    border-radius: 999px;
+    background: var(--purple);
+    color: #fff;
     font-size: 12px;
     font-weight: 600;
-    transition: 0.3s ease;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.2s;
+    margin: 40px;
 }
 
 .discover-intro-link span {
-    font-size: 18px;
+    font-size: 14px;
 }
 
 .discover-intro-link:hover {
     background: #17121d;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 }
-
-/* SMALL CAPTION */
-
-.discover-intro-caption {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    margin-top: 55px;
-    color: #99919f;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.7px;
-}
-
-.discover-intro-caption span:first-child {
-    color: #8525c6;
-    font-family: "Playfair Display", serif;
-    font-size: 24px;
-    font-weight: 500;
-}
-
-/* IMAGE DESIGN */
 
 .discover-intro-image {
     position: relative;
@@ -306,81 +252,53 @@ a {
 }
 
 .discover-intro-image img {
-    width: 100%;
     height: 100%;
-    display: block;
     object-fit: cover;
-    transition: transform 0.7s ease;
+    transition: transform 0.7s;
 }
 
 .discover-intro-image:hover img {
     transform: scale(1.04);
 }
 
-/* IMAGE GRADIENT */
-
 .discover-intro-image::after {
-    content: "";
     position: absolute;
     inset: 55% 0 0;
-    background: linear-gradient(
-        to bottom,
-        transparent,
-        rgba(15, 10, 20, 0.65)
-    );
+    background: linear-gradient(transparent, rgba(15, 10, 20, 0.65));
+    content: "";
     pointer-events: none;
 }
 
-/* IMAGE INFORMATION */
-
 .discover-image-tag {
     position: absolute;
+    z-index: 1;
     bottom: 25px;
     left: 25px;
-    z-index: 2;
     display: flex;
     flex-direction: column;
     gap: 7px;
-    color: #ffffff;
+    color: #fff;
 }
 
 .discover-image-tag span {
+    color: #d9b5f5;
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 2px;
-    color: #d9b5f5;
 }
 
 .discover-image-tag strong {
-    font-family: "Playfair Display", serif;
+    font-family: var(--heading);
     font-size: 25px;
     font-weight: 500;
 }
 
-/* SIDE LABEL */
-
-.discover-image-side-label {
-    position: absolute;
-    top: 20px;
-    right: 0;
-    z-index: 2;
-    padding: 11px 16px;
-    background: #8525c6;
-    color: #ffffff;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    writing-mode: vertical-rl;
-}
-
-/* BOTTOM LINE */
-
 .discover-intro-bottom {
-    max-width: 1250px;
-    margin: 45px auto 0;
     display: flex;
     align-items: center;
     gap: 18px;
+    max-width: 1250px;
+    margin: 45px auto 0;
     color: #8a828f;
     font-size: 9px;
     font-weight: 700;
@@ -393,57 +311,611 @@ a {
     background: #dcd3e2;
 }
 
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
+/* SECTION BASICS */
 
-@media (max-width: 900px) {
+.section-light,
+.section-dark {
+    background: #fff;
+    color: var(--text);
+}
+
+.section-number {
+    margin-bottom: 18px;
+    color: var(--purple-dark);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-number span {
+    margin-left: 10px;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.landscape-text > p:not(.section-number),
+.lake-content > p:not(.section-number),
+.feature-text > p:not(.section-number),
+.geothermal-content > p:not(.section-number),
+.wildlife-content > p:not(.section-number),
+.origins-content > p:not(.section-number) {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.image-frame {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+}
+
+.image-frame img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+}
+
+.image-frame:hover img {
+    transform: scale(1.035);
+}
+
+.image-label {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    left: 18px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px #000;
+}
+
+/* LANDSCAPE */
+
+.landscape-section {
+    padding: 110px 0;
+}
+
+.landscape-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.landscape-text h2 {
+    font-size: clamp(38px, 4.5vw, 58px);
+}
+
+.landscape-image {
+    height: 470px;
+}
+
+/* LAKE */
+
+.lake-section {
+    padding: 100px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.lake-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.lake-image {
+    height: 510px;
+}
+
+.lake-content h2 {
+    font-size: clamp(36px, 4vw, 52px);
+}
+
+.detail-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.detail-list div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+    color: #34283d;
+    font-size: 14px;
+}
+
+.detail-list span {
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* MOUNTAINS AND FORESTS */
+
+.feature-section {
+    padding: 100px 0;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.feature-image {
+    height: 460px;
+}
+
+.reverse-grid .feature-image {
+    order: 1;
+}
+
+.reverse-grid .feature-text {
+    order: 2;
+}
+
+.forest-section {
+    border-top: 1px solid var(--border);
+}
+
+/* WATER */
+
+.water-section {
+    padding: 100px 0;
+}
+
+.section-heading {
+    max-width: 720px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.section-heading > p:last-child {
+    max-width: 650px;
+    margin: 20px auto 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.water-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.water-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.water-card > img {
+    height: 230px;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.water-card:hover > img {
+    transform: scale(1.04);
+}
+
+.water-card-content {
+    padding: 25px;
+}
+
+.card-number {
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.water-card h3 {
+    margin-top: 8px;
+    color: var(--text);
+    font-family: var(--heading);
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.water-card p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* GEOTHERMAL */
+
+.geothermal-section {
+    padding: 100px 0;
+}
+
+.geothermal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.geothermal-image {
+    height: 480px;
+}
+
+.geothermal-note {
+    margin-top: 28px;
+    padding: 20px;
+    border: 1px solid rgba(100, 16, 168, 0.25);
+    border-radius: 12px;
+    background: #f7f0fc;
+}
+
+.geothermal-note p {
+    color: #51445d;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* WILDLIFE */
+
+.wildlife-section {
+    padding: 100px 0;
+}
+
+.wildlife-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.wildlife-image {
+    height: 480px;
+}
+
+/* ORIGINS */
+
+.origins-section {
+    padding: 100px 0;
+}
+
+.origins-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.origins-content h2 {
+    margin-bottom: 20px;
+}
+
+.origins-content h3 {
+    margin-top: 28px;
+    color: #34283d;
+    font-family: var(--heading);
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.origins-image {
+    height: 550px;
+}
+
+/* CLOSING */
+
+.closing-section {
+    display: grid;
+    place-items: center;
+    min-height: 390px;
+    padding: 80px 7%;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.closing-content {
+    max-width: 720px;
+}
+
+.eyebrow {
+    margin-bottom: 20px;
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.closing-content h2 {
+    font-size: clamp(42px, 6vw, 70px);
+}
+
+.closing-content > p:not(.eyebrow) {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.primary-button {
+    margin-top: 30px;
+}
+
+/* FOOTER */
+
+.wonchi-footer {
+    position: relative;
+    overflow: hidden;
+    padding: 55px 8% 20px;
+    background: #09070d;
+    color: #fff;
+}
+
+.footer-top-line {
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #8525c6, #c17aff, transparent);
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.7fr 1fr;
+    gap: 65px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-family: var(--heading);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.footer-logo-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 50% 50% 50% 10%;
+    background: var(--purple);
+    font-family: var(--heading);
+    font-size: 25px;
+}
+
+.logo-dot {
+    color: #b66aff;
+}
+
+.footer-brand-area > p {
+    max-width: 290px;
+    margin: 20px 0;
+    color: #aaa2af;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.footer-tagline {
+    color: #b66aff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.footer-explore h3,
+.footer-location h3 {
+    margin-bottom: 20px;
+    font-family: var(--heading);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.footer-explore h3::after,
+.footer-location h3::after {
+    display: block;
+    width: 30px;
+    height: 2px;
+    margin-top: 9px;
+    background: #a52cff;
+    content: "";
+}
+
+.footer-explore {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-explore a {
+    margin-bottom: 13px;
+    color: #aaa2af;
+    font-size: 13px;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.footer-explore a:hover {
+    color: #c17aff;
+    transform: translateX(5px);
+}
+
+.footer-location > p {
+    margin-bottom: 14px;
+    color: #aaa2af;
+    font-size: 12px;
+}
+
+.footer-map {
+    height: 145px;
+    overflow: hidden;
+    border: 1px solid rgba(165, 44, 255, 0.3);
+    border-radius: 7px;
+}
+
+.footer-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.footer-map-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: #c17aff;
+    font-size: 12px;
+}
+
+.footer-map-link:hover {
+    color: #fff;
+}
+
+.footer-map-link span {
+    margin-left: 5px;
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 42px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-bottom p,
+.footer-bottom a {
+    color: #827989;
+    font-size: 11px;
+}
+
+.footer-bottom a:hover {
+    color: #c17aff;
+}
+
+/* TABLETS */
+
+@media (max-width: 1000px) {
+    .site-header {
+        flex-wrap: wrap;
+        padding: 16px 5%;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 12px 22px;
+    }
+
+    .visit-button {
+        margin-left: auto;
+    }
 
     .discover-intro {
         padding: 65px 6% 30px;
     }
 
     .discover-intro-container {
-        gap: 35px;
         grid-template-columns: 0.9fr 1.1fr;
+        gap: 35px;
     }
 
     .discover-intro-image {
         height: 410px;
     }
 
-    .discover-intro-text h1 {
-        font-size: 47px;
+    .landscape-grid,
+    .lake-grid,
+    .feature-grid,
+    .geothermal-grid,
+    .wildlife-grid,
+    .origins-grid {
+        gap: 40px;
     }
 
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .footer-location {
+        grid-column: 1 / -1;
+        max-width: 500px;
+    }
 }
 
+/* MOBILE */
+
 @media (max-width: 650px) {
+    .site-header {
+        gap: 12px;
+        padding: 15px 6%;
+    }
+
+    .brand-mark {
+        width: 45px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+    }
+
+    .visit-button {
+        display: none;
+    }
+
+    .main-nav {
+        justify-content: flex-start;
+        gap: 8px 18px;
+    }
+
+    .main-nav a {
+        font-size: 14px;
+    }
 
     .discover-intro {
-        padding: 55px 6% 30px;
+        padding: 45px 6% 30px;
     }
 
     .discover-intro-container {
         grid-template-columns: 1fr;
-        gap: 35px;
+        gap: 30px;
     }
 
     .discover-intro-text h1 {
-        font-size: 48px;
+        font-size: clamp(40px, 11vw, 48px);
     }
 
     .discover-intro-image {
         height: 340px;
     }
 
-    .discover-intro-caption {
-        margin-top: 30px;
-    }
-
     .discover-intro-bottom {
-        margin-top: 30px;
         gap: 10px;
+        margin-top: 30px;
         font-size: 8px;
     }
 
@@ -451,12 +923,113 @@ a {
         width: 20px;
     }
 
+    .section-container {
+        width: 88%;
+    }
+
+    .landscape-section,
+    .lake-section,
+    .feature-section,
+    .water-section,
+    .geothermal-section,
+    .wildlife-section,
+    .origins-section {
+        padding: 70px 0;
+    }
+
+    .landscape-grid,
+    .lake-grid,
+    .feature-grid,
+    .geothermal-grid,
+    .wildlife-grid,
+    .origins-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .reverse-grid .feature-image,
+    .reverse-grid .feature-text {
+        order: initial;
+    }
+
+    .landscape-image,
+    .lake-image,
+    .feature-image,
+    .geothermal-image,
+    .wildlife-image,
+    .origins-image {
+        height: 300px;
+    }
+
+    .landscape-text h2,
+    .lake-content h2,
+    .feature-text h2,
+    .section-heading h2,
+    .geothermal-content h2,
+    .wildlife-content h2,
+    .origins-content h2 {
+        font-size: 38px;
+    }
+
+    .landscape-text > p:not(.section-number),
+    .lake-content > p:not(.section-number),
+    .feature-text > p:not(.section-number),
+    .geothermal-content > p:not(.section-number),
+    .wildlife-content > p:not(.section-number),
+    .origins-content > p:not(.section-number) {
+        font-size: 14px;
+    }
+
+    .water-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .water-card > img {
+        height: 220px;
+    }
+
+    .water-card-content {
+        padding: 22px;
+    }
+
+    .closing-section {
+        min-height: 330px;
+        padding: 65px 6%;
+    }
+
+    .closing-content h2 {
+        font-size: 44px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-location {
+        grid-column: auto;
+    }
+
+    .footer-map {
+        height: 170px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
 }
 
-@media (max-width: 380px) {
+/* SMALL PHONES */
 
-    .discover-intro-text h1 {
-        font-size: 40px;
+@media (max-width: 380px) {
+    .brand-mark {
+        width: 38px;
+    }
+
+    .brand-name {
+        font-size: 18px;
     }
 
     .discover-intro-image {
@@ -467,1108 +1040,27 @@ a {
         font-size: 20px;
     }
 
-}
-
-
-.hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 680px;
-  height: 90vh;
-  max-height: 850px;
-  overflow: hidden;
-  background: #ffffff;
-  color: var(--text);
-}
-
-.hero::before {
-  position: absolute;
-  inset: 0;
-  background: none;
-  content: "";
-  pointer-events: none;
-}
-
-/* Optional background image for the Discover hero */
-.hero.has-background-image {
-  background-position: center;
-  background-size: cover;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  width: min(850px, 86%);
-  margin: 55px auto 0;
-  text-align: center;
-}
-
-.eyebrow {
-  margin-bottom: 20px;
-  color: var(--purple);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  color: var(--text);
-  font-family: var(--heading-font);
-  font-size: clamp(58px, 9vw, 112px);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -2px;
-}
-
-.hero h1 span {
-  display: block;
-  color: var(--purple);
-  font-style: italic;
-}
-
-.hero-tagline {
-  margin-top: 20px;
-  color: #51445d;
-  font-family: var(--heading-font);
-  font-size: clamp(20px, 2.8vw, 30px);
-  font-style: italic;
-}
-
-.hero-description {
-  max-width: 590px;
-  margin: 18px auto 0;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-.primary-button {
-  margin-top: 30px;
-  padding: 13px 25px;
-  background: var(--purple);
-  color: #ffffff;
-  font-family: var(--body-font);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.hero-location {
-  position: absolute;
-  z-index: 1;
-  bottom: 35px;
-  left: 7.2%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.hero-location span {
-  color: var(--purple);
-  font-size: 20px;
-}
-
-.hero-bottom-label {
-  position: absolute;
-  z-index: 1;
-  right: 7.2%;
-  bottom: 35px;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-
-/* =========================
-   SHARED SECTION STYLES
-========================= */
-
-.section-light,
-.section-dark {
-  background: #ffffff;
-  color: var(--text);
-}
-
-.section-number {
-  margin-bottom: 18px;
-  color: var(--purple);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.section-number span {
-  margin-left: 10px;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-h2 {
-  color: var(--text);
-  font-family: var(--heading-font);
-  font-weight: 500;
-  letter-spacing: -0.8px;
-}
-
-h2 em {
-  color: var(--purple);
-  font-weight: 500;
-}
-
-.landscape-text > p:not(.section-number),
-.lake-content > p:not(.section-number),
-.feature-text > p:not(.section-number),
-.geothermal-content > p:not(.section-number),
-.wildlife-content > p:not(.section-number),
-.origins-content > p:not(.section-number) {
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.9;
-}
-
-.image-frame {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--surface);
-}
-
-.image-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-
-.image-frame:hover img {
-  transform: scale(1.035);
-}
-
-.image-label {
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  left: 18px;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
-}
-
-/* =========================
-   LANDSCAPE INTRODUCTION
-========================= */
-
-.landscape-section {
-  padding: 110px 0;
-  background: #ffffff;
-}
-
-.landscape-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  align-items: center;
-  gap: 70px;
-}
-
-.landscape-text h2 {
-  font-size: clamp(38px, 4.5vw, 58px);
-  line-height: 1.15;
-}
-
-.landscape-image {
-  height: 470px;
-}
-
-/* =========================
-   LAKE WONCHI
-========================= */
-
-.lake-section {
-  padding: 100px 0;
-  background: #ffffff;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.lake-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 70px;
-}
-
-.lake-image {
-  height: 510px;
-}
-
-.lake-content h2 {
-  font-size: clamp(36px, 4vw, 52px);
-  line-height: 1.18;
-}
-
-.detail-list {
-  display: grid;
-  gap: 14px;
-  margin-top: 30px;
-}
-
-.detail-list div {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding-bottom: 13px;
-  border-bottom: 1px solid var(--border);
-  color: #34283d;
-  font-size: 14px;
-}
-
-.detail-list span {
-  color: var(--purple);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* =========================
-   MOUNTAINS AND FORESTS
-========================= */
-
-.feature-section {
-  padding: 100px 0;
-  background: #ffffff;
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 70px;
-}
-
-.feature-text h2 {
-  font-size: clamp(38px, 4.5vw, 56px);
-  line-height: 1.15;
-}
-
-.feature-image {
-  height: 460px;
-}
-
-.reverse-grid .feature-image {
-  order: 1;
-}
-
-.reverse-grid .feature-text {
-  order: 2;
-}
-
-.forest-section {
-  background: #ffffff;
-  border-top: 1px solid var(--border);
-}
-
-/* =========================
-   WATER RESOURCES
-========================= */
-
-.water-section {
-  padding: 100px 0;
-  background: #ffffff;
-}
-
-.section-heading {
-  max-width: 720px;
-  margin: 0 auto 50px;
-  text-align: center;
-}
-
-.section-heading h2 {
-  font-size: clamp(38px, 4.5vw, 56px);
-  line-height: 1.15;
-}
-
-.section-heading > p:last-child {
-  max-width: 650px;
-  margin: 20px auto 0;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.9;
-}
-
-.water-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.water-card {
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--surface);
-}
-
-.water-card > img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.water-card:hover > img {
-  transform: scale(1.04);
-}
-
-.water-card-content {
-  padding: 25px;
-}
-
-.card-number {
-  color: var(--purple);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.water-card h3 {
-  margin-top: 8px;
-  color: var(--text);
-  font-family: var(--heading-font);
-  font-size: 27px;
-  font-weight: 500;
-}
-
-.water-card p {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* =========================
-   GEOTHERMAL FEATURES
-========================= */
-
-.geothermal-section {
-  padding: 100px 0;
-  background: #ffffff;
-}
-
-.geothermal-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 70px;
-}
-
-.geothermal-image {
-  height: 480px;
-}
-
-.geothermal-content h2 {
-  font-size: clamp(38px, 4.5vw, 56px);
-  line-height: 1.15;
-}
-
-.geothermal-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
-  margin-top: 28px;
-  padding: 20px;
-  border: 1px solid rgba(100, 16, 168, 0.25);
-  border-radius: 12px;
-  background: #f7f0fc;
-}
-
-.geothermal-note span {
-  color: var(--purple);
-  font-size: 22px;
-}
-
-.geothermal-note p {
-  color: #51445d;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* =========================
-   WILDLIFE
-========================= */
-
-.wildlife-section {
-  padding: 100px 0;
-  background: #ffffff;
-}
-
-.wildlife-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 70px;
-}
-
-.wildlife-content h2 {
-  font-size: clamp(38px, 4.5vw, 56px);
-  line-height: 1.15;
-}
-
-.wildlife-image {
-  height: 480px;
-}
-
-/* =========================
-   ORIGINS
-========================= */
-
-.origins-section {
-  padding: 100px 0;
-  background: #ffffff;
-}
-
-.origins-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: center;
-  gap: 70px;
-}
-
-.origins-content h2 {
-  margin-bottom: 20px;
-  font-size: clamp(38px, 4.5vw, 56px);
-  line-height: 1.15;
-}
-
-.origins-content h3 {
-  margin-top: 28px;
-  color: #34283d;
-  font-family: var(--heading-font);
-  font-size: 22px;
-  font-weight: 500;
-}
-
-.origins-image {
-  height: 550px;
-}
-
-/* =========================
-   CLOSING SECTION
-========================= */
-
-.closing-section {
-  position: relative;
-  display: grid;
-  min-height: 390px;
-  padding: 80px 7%;
-  place-items: center;
-  overflow: hidden;
-  border-top: 1px solid var(--border);
-  background: #ffffff;
-  text-align: center;
-}
-
-.closing-content {
-  max-width: 720px;
-}
-
-.closing-content h2 {
-  color: var(--text);
-  font-size: clamp(42px, 6vw, 70px);
-  line-height: 1.15;
-}
-
-.closing-content > p:not(.eyebrow) {
-  margin-top: 15px;
-  color: var(--muted);
-  font-size: 15px;
-}
-
-
-/* =================================
-   WONCHI PREMIUM FOOTER
-================================= */
-
-.wonchi-footer {
-  position: relative;
-  overflow: hidden;
-  background: #09070d;
-  color: #ffffff;
-  padding: 55px 8% 20px;
-}
-
-.footer-top-line {
-  position: absolute;
-  top: 0;
-  left: 8%;
-  width: 84%;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #8525c6,
-    #c17aff,
-    transparent
-  );
-}
-
-.footer-container {
-  max-width: 1200px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1.2fr 0.7fr 1fr;
-  gap: 65px;
-}
-
-/* Brand */
-
-.footer-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: white;
-  text-decoration: none;
-  font-family: "Playfair Display", serif;
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.footer-logo-icon {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  background: #8525c6;
-  color: white;
-  font-family: "Playfair Display", serif;
-  font-size: 25px;
-  border-radius: 50% 50% 50% 10%;
-}
-
-.logo-dot {
-  color: #b66aff;
-}
-
-.footer-brand-area > p {
-  max-width: 290px;
-  margin: 20px 0;
-  color: #aaa2af;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.footer-tagline {
-  color: #b66aff;
-  font-size: 10px;
-  letter-spacing: 2px;
-  font-weight: 700;
-}
-
-/* Explore */
-
-.footer-explore h3,
-.footer-location h3 {
-  margin-bottom: 20px;
-  font-family: "Playfair Display", serif;
-  font-size: 20px;
-  font-weight: 500;
-}
-
-.footer-explore h3::after,
-.footer-location h3::after {
-  content: "";
-  display: block;
-  width: 30px;
-  height: 2px;
-  margin-top: 9px;
-  background: #a52cff;
-}
-
-.footer-explore {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.footer-explore a {
-  margin-bottom: 13px;
-  color: #aaa2af;
-  font-size: 13px;
-  text-decoration: none;
-  transition: 0.3s;
-}
-
-.footer-explore a:hover {
-  color: #c17aff;
-  transform: translateX(5px);
-}
-
-/* Location */
-
-.footer-location > p {
-  margin-bottom: 14px;
-  color: #aaa2af;
-  font-size: 12px;
-}
-
-.footer-map {
-  height: 145px;
-  overflow: hidden;
-  border: 1px solid rgba(165, 44, 255, 0.3);
-  border-radius: 7px;
-}
-
-.footer-map iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.footer-map-link {
-  display: inline-block;
-  margin-top: 14px;
-  color: #c17aff;
-  font-size: 12px;
-  text-decoration: none;
-}
-
-.footer-map-link span {
-  margin-left: 5px;
-}
-
-.footer-map-link:hover {
-  color: white;
-}
-
-/* Bottom */
-
-.footer-bottom {
-  max-width: 1200px;
-  margin: 42px auto 0;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.footer-bottom p,
-.footer-bottom a {
-  color: #827989;
-  font-size: 11px;
-}
-
-.footer-bottom a {
-  text-decoration: none;
-  transition: 0.3s;
-}
-
-.footer-bottom a:hover {
-  color: #c17aff;
-}
-
-/* Responsive */
-
-@media (max-width: 850px) {
-  .footer-container {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-  }
-
-  .footer-location {
-    grid-column: 1 / -1;
-    max-width: 500px;
-  }
-}
-
-@media (max-width: 550px) {
-  .wonchi-footer {
-    padding: 40px 7% 20px;
-  }
-
-  .footer-container {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .footer-location {
-    grid-column: auto;
-  }
-
-  .footer-map {
-    height: 170px;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
-    gap: 12px;
-  }
-}
-
-/* =========================
-   TABLET
-========================= */
-
-@media (max-width: 1050px) {
-  .site-header {
-    padding-right: 4%;
-    padding-left: 4%;
-  }
-
-  .main-nav {
-    gap: 20px;
-  }
-
-  .brand-mark {
-    width: 58px;
-  }
-
-  .brand-name {
-    font-size: 23px;
-  }
-
-  .visit-button {
-    padding: 10px 16px;
-    font-size: 14px;
-  }
-
-  .section-container {
-    width: 90%;
-  }
-
-  .landscape-grid,
-  .lake-grid,
-  .feature-grid,
-  .geothermal-grid,
-  .wildlife-grid,
-  .origins-grid {
-    gap: 40px;
-  }
-
-  .footer-grid {
-    gap: 25px;
-  }
-}
-
-/* =========================
-   MOBILE NAVIGATION
-========================= */
-
-@media (max-width: 850px) {
-  .site-header {
-    padding: 15px 5%;
-  }
-
-  .brand-mark {
-    width: 50px;
-  }
-
-  .brand-name {
-    font-size: 21px;
-  }
-
-  .visit-button {
-    display: none;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .main-nav {
-    position: absolute;
-    top: 100%;
-    right: 5%;
-    left: 5%;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 12px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 12px;
-    background: #000000;
-  }
-
-  .main-nav.open {
-    display: flex;
-  }
-
-  .main-nav a {
-    padding: 13px 0;
-    color: #ffffff;
-  }
-
-  .main-nav a:hover,
-  .main-nav a.active {
-    color: #c17aff;
-  }
-
-  .main-nav a.active::after {
-    display: none;
-  }
-
-  .hero {
-    min-height: 620px;
-    height: 82vh;
-  }
-
-  .hero-location {
-    left: 5%;
-  }
-
-  .hero-bottom-label {
-    right: 5%;
-  }
-
-  .landscape-grid,
-  .lake-grid,
-  .feature-grid,
-  .geothermal-grid,
-  .wildlife-grid,
-  .origins-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .landscape-image,
-  .lake-image,
-  .feature-image,
-  .geothermal-image,
-  .wildlife-image,
-  .origins-image {
-    height: 380px;
-  }
-
-  .reverse-grid .feature-image,
-  .reverse-grid .feature-text {
-    order: initial;
-  }
-
-  .water-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* =========================
-   SMALL MOBILE
-========================= */
-
-@media (max-width: 560px) {
-  .section-container {
-    width: 88%;
-  }
-
-  .hero {
-    min-height: 600px;
-  }
-
-  .hero-content {
-    width: 88%;
-    margin-top: 40px;
-  }
-
-  .eyebrow {
-    font-size: 10px;
-    letter-spacing: 2.5px;
-  }
-
-  .hero h1 {
-    font-size: clamp(52px, 16vw, 76px);
-    letter-spacing: -1px;
-  }
-
-  .hero-description {
-    font-size: 14px;
-  }
-
-  .hero-location {
-    bottom: 25px;
-    font-size: 11px;
-  }
-
-  .hero-bottom-label {
-    display: none;
-  }
-
-  .landscape-section,
-  .lake-section,
-  .feature-section,
-  .water-section,
-  .geothermal-section,
-  .wildlife-section,
-  .origins-section {
-    padding: 70px 0;
-  }
-
-  .landscape-grid,
-  .lake-grid,
-  .feature-grid,
-  .geothermal-grid,
-  .wildlife-grid,
-  .origins-grid {
-    gap: 30px;
-  }
-
-  .landscape-text h2,
-  .lake-content h2,
-  .feature-text h2,
-  .section-heading h2,
-  .geothermal-content h2,
-  .wildlife-content h2,
-  .origins-content h2 {
-    font-size: 38px;
-  }
-
-  .landscape-text > p:not(.section-number),
-  .lake-content > p:not(.section-number),
-  .feature-text > p:not(.section-number),
-  .geothermal-content > p:not(.section-number),
-  .wildlife-content > p:not(.section-number),
-  .origins-content > p:not(.section-number) {
-    font-size: 14px;
-  }
-
-  .landscape-image,
-  .lake-image,
-  .feature-image,
-  .geothermal-image,
-  .wildlife-image,
-  .origins-image {
-    height: 300px;
-  }
-
-  .water-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .water-card > img {
-    height: 220px;
-  }
-
-  .water-card-content {
-    padding: 22px;
-  }
-
-  .closing-section {
-    min-height: 330px;
-    padding: 65px 6%;
-  }
-
-  .closing-content h2 {
-    font-size: 44px;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px 22px;
-    padding-top: 45px;
-    padding-bottom: 45px;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    gap: 5px;
-    padding: 18px 6%;
-  }
-}
-
-/* =========================
-   VERY SMALL PHONES
-========================= */
-
-@media (max-width: 380px) {
-  .brand-mark {
-    width: 42px;
-  }
-
-  .brand-name {
-    font-size: 18px;
-  }
-
-  .hero h1 {
-    font-size: 48px;
-  }
-
-  .landscape-text h2,
-  .lake-content h2,
-  .feature-text h2,
-  .section-heading h2,
-  .geothermal-content h2,
-  .wildlife-content h2,
-  .origins-content h2 {
-    font-size: 34px;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* =========================
-   ACCESSIBILITY
-========================= */
+    .landscape-text h2,
+    .lake-content h2,
+    .feature-text h2,
+    .section-heading h2,
+    .geothermal-content h2,
+    .wildlife-content h2,
+    .origins-content h2 {
+        font-size: 34px;
+    }
+}
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+    html {
+        scroll-behavior: auto;
+    }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
-/* =========================
-   DISCOVER LAKE BUTTON
-========================= */
-
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 20px;
-  padding: 14px 26px;
-  border: 1px solid #b56cff;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #8b2be2, #5d159f);
-  color: #ffffff;
-  font-family: "DM Sans", sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: 0 8px 24px rgba(139, 43, 226, 0.22);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
-}
-
-.text-link:hover {
-  background: linear-gradient(135deg, #a84aff, #7624c4);
-  box-shadow: 0 12px 30px rgba(139, 43, 226, 0.38);
-  transform: translateY(-3px);
-}
-
-.text-link:focus-visible {
-  outline: 2px solid #d8b4fe;
-  outline-offset: 4px;
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
 }
