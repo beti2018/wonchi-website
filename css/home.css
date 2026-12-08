@@ -472,33 +472,57 @@ video {
 /* Mobile navigation — HTML and CSS only */
 @media (max-width: 760px) {
   .site-header {
-    flex-wrap: wrap;
-    gap: 14px;
-    padding: 16px 6%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 25px 12px;
+    padding: 10px 6%;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .site-header > .visit-button {
+    display: inline-block;
+    grid-column: 2;
+    grid-row: 1;
+    margin-left: 0;
+    padding: 12px 14px;
+    border: 1px solid #a52cff;
+    border-radius: 0;
+    background: transparent;
+    color: #ffffff;
+    font-size: 12px;
+    white-space: nowrap;
   }
 
   .main-nav {
     display: flex;
-    order: 3;
-    flex: 0 0 100%;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    order: initial;
+    width: 100%;
     flex-wrap: nowrap;
     justify-content: space-between;
-    gap: 8px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    gap: 12px;
+    padding: 0 0 10px;
+    border: 0;
+    overflow-x: auto;
     white-space: nowrap;
   }
 
   .main-nav a {
-    font-size: 11px;
-    padding: 5px 0;
+    flex-shrink: 0;
+    font-size: 12px;
   }
 
-  .site-header > .visit-button,
   .menu-toggle {
     display: none;
   }
 }
+ 
   .hero {
     min-height: 500px;
   }

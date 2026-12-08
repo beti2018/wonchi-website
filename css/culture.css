@@ -691,10 +691,8 @@ figure {
 
 /* Mobile */
 
-/* CSS-only mobile navigation */
 @media (max-width: 760px) {
   .site-header {
-    position: relative;
     flex-wrap: wrap;
     gap: 14px;
     padding: 16px 6%;
@@ -704,18 +702,24 @@ figure {
     display: flex;
     order: 3;
     flex: 0 0 100%;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 8px 18px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
     padding-top: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.2);
+    white-space: nowrap;
   }
 
   .main-nav a {
-    font-size: 13px;
+    font-size: 11px;
     padding: 5px 0;
   }
 
+  .site-header > .visit-button,
+  .menu-toggle {
+    display: none;
+  }
+}
   .site-header > .visit-button {
     display: none;
   }
