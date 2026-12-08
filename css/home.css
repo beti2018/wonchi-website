@@ -567,4 +567,29 @@ video {
     flex-direction: column;
     padding: 20px 5%;
   }
+
+/* =====================
+   15. SMALL MOBILE
+===================== */
+
+@media (max-width: 380px) {
+  .main-nav {
+    gap: 14px;
+  }
+
+  .main-nav a {
+    font-size: 0.68rem;
+  }
+
+  .visit-button {
+    font-size: 0.66rem;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .gallery-grid {
+    grid-auto-rows: 130px;
+  }
 }
