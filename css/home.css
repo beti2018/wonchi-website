@@ -469,11 +469,13 @@ video {
   }
 }
 
-/* Mobile */
+/* Mobile navigation — HTML and CSS only */
 @media (max-width: 600px) {
   .site-header {
+    flex-wrap: wrap;
+    justify-content: space-between;
     padding: 15px 5%;
-    gap: 15px;
+    gap: 12px;
   }
 
   .brand-name {
@@ -484,20 +486,27 @@ video {
     width: 35px;
   }
 
-  .visit-button {
-    padding: 10px 14px;
-    font-size: 12px;
+  .visit-button,
+  .menu-toggle {
+    display: none;
   }
 
   .main-nav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
     justify-content: flex-start;
-    gap: 10px 16px;
+    gap: 8px 18px;
+    padding-top: 12px;
+    border-top: 1px solid #34263d;
   }
 
   .main-nav a {
     font-size: 13px;
+    padding: 4px 0;
   }
-
+}
   .hero {
     min-height: 500px;
   }
