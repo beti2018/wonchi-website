@@ -872,11 +872,46 @@ h2 em {
 /* MOBILE */
 
 @media (max-width: 680px) {
+    @media (max-width: 680px) {
     .site-header {
         position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
         padding: 15px 6%;
     }
 
+    .visit-button {
+        position: absolute;
+        top: 0;
+        right: 0;
+        margin: 0;
+        z-index: 5;
+    }
+
+    .main-nav {
+        order: 3;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        width: 100%;
+        min-width: 0;
+        gap: 0 20px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        padding: 8px 0 5px;
+        scrollbar-width: none;
+    }
+
+    .main-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .main-nav a {
+        flex: 0 0 auto;
+    }
+}
     .discover-intro {
         padding: 45px 6% 30px;
     }
