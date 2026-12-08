@@ -67,17 +67,19 @@ video {
   letter-spacing: 2px;
 }
 
-.main-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 25px;
-}
+  .main-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
 
-.main-nav a {
-  color: #e8e1ed;
-  font-size: 14px;
-}
+  .main-nav a {
+    flex: 0 0 auto;
+    font-size: 13px;
+  }
 
 .main-nav a:hover,
 .main-nav a.active {
