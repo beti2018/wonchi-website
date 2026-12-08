@@ -869,33 +869,35 @@ h2 em {
 
 /* MOBILE */
 
-@media (max-width: 650px) {
-    .site-header {
-        gap: 12px;
-        padding: 15px 6%;
-    }
+@media (max-width: 760px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 16px 6%;
+  }
 
-    .brand-mark {
-        width: 45px;
-    }
+  .main-nav {
+    display: flex;
+    order: 3;
+    flex: 0 0 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    white-space: nowrap;
+  }
 
-    .brand-name {
-        font-size: 21px;
-    }
+  .main-nav a {
+    font-size: 11px;
+    padding: 5px 0;
+  }
 
-    .visit-button {
-        display: none;
-    }
-
-    .main-nav {
-        justify-content: flex-start;
-        gap: 8px 18px;
-    }
-
-    .main-nav a {
-        font-size: 14px;
-    }
-
+  .site-header > .visit-button,
+  .menu-toggle {
+    display: none;
+  }
+}
     .discover-intro {
         padding: 45px 6% 30px;
     }
@@ -1066,28 +1068,3 @@ h2 em {
 }
 
 
-/* =====================
-   15. SMALL MOBILE
-===================== */
-
-@media (max-width: 380px) {
-  .main-nav {
-    gap: 14px;
-  }
-
-  .main-nav a {
-    font-size: 0.68rem;
-  }
-
-  .visit-button {
-    font-size: 0.66rem;
-  }
-
-  .hero-content h1 {
-    font-size: 2.5rem;
-  }
-
-  .gallery-grid {
-    grid-auto-rows: 130px;
-  }
-}

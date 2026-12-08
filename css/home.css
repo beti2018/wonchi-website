@@ -470,41 +470,33 @@ video {
 }
 
 /* Mobile navigation — HTML and CSS only */
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .site-header {
     flex-wrap: wrap;
-    justify-content: space-between;
-    padding: 15px 5%;
-    gap: 12px;
-  }
-
-  .brand-name {
-    font-size: 18px;
-  }
-
-  .brand-mark {
-    width: 35px;
-  }
-
-  .visit-button,
-  .menu-toggle {
-    display: none;
+    gap: 14px;
+    padding: 16px 6%;
   }
 
   .main-nav {
     display: flex;
     order: 3;
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 8px 18px;
+    flex: 0 0 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
     padding-top: 12px;
-    border-top: 1px solid #34263d;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    white-space: nowrap;
   }
 
   .main-nav a {
-    font-size: 13px;
-    padding: 4px 0;
+    font-size: 11px;
+    padding: 5px 0;
+  }
+
+  .site-header > .visit-button,
+  .menu-toggle {
+    display: none;
   }
 }
   .hero {
@@ -568,28 +560,3 @@ video {
     padding: 20px 5%;
   }
 
-/* =====================
-   15. SMALL MOBILE
-===================== */
-
-@media (max-width: 380px) {
-  .main-nav {
-    gap: 14px;
-  }
-
-  .main-nav a {
-    font-size: 0.68rem;
-  }
-
-  .visit-button {
-    font-size: 0.66rem;
-  }
-
-  .hero-content h1 {
-    font-size: 2.5rem;
-  }
-
-  .gallery-grid {
-    grid-auto-rows: 130px;
-  }
-}

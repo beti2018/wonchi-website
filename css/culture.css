@@ -690,6 +690,50 @@ figure {
 }
 
 /* Mobile */
+
+/* CSS-only mobile navigation */
+@media (max-width: 760px) {
+  .site-header {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 16px 6%;
+  }
+
+  .main-nav {
+    display: flex;
+    order: 3;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .main-nav a {
+    font-size: 13px;
+    padding: 5px 0;
+  }
+
+  .site-header > .visit-button {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .main-nav {
+    gap: 8px 14px;
+  }
+
+  .main-nav a {
+    font-size: 12px;
+  }
+}
 @media (max-width: 550px) {
   .hero {
     grid-template-columns: 1fr;
@@ -762,29 +806,3 @@ figure {
   }
 }
 
-
-/* =====================
-   15. SMALL MOBILE
-===================== */
-
-@media (max-width: 380px) {
-  .main-nav {
-    gap: 14px;
-  }
-
-  .main-nav a {
-    font-size: 0.68rem;
-  }
-
-  .visit-button {
-    font-size: 0.66rem;
-  }
-
-  .hero-content h1 {
-    font-size: 2.5rem;
-  }
-
-  .gallery-grid {
-    grid-auto-rows: 130px;
-  }
-}
