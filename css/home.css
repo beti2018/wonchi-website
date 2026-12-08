@@ -1,3 +1,4 @@
+
 /* General */
 * {
   margin: 0;
@@ -67,19 +68,22 @@ video {
   letter-spacing: 2px;
 }
 
-  @media (max-width: 600px) {
-  .main-nav {
-    display: flex;
-    flex-wrap: nowrap;
-    width: 100%;
-    gap: 0 20px;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
+.main-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
 
-  .main-nav a {
-    flex: 0 0 auto;
-  }
+.main-nav a {
+  display: inline-block;
+  flex-shrink: 0;
+  margin-right: 25px;
+  font-size: 14px;
+}
+
+.main-nav a:last-child {
+  margin-right: 0;
 }
 
 .main-nav a:hover,
@@ -437,8 +441,8 @@ video {
   .main-nav {
     order: 3;
     width: 100%;
-    flex-wrap: wrap;
-    gap: 15px 22px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
   }
 
   .visit-button {
@@ -492,13 +496,24 @@ video {
     font-size: 12px;
   }
 
-  .main-nav {
-    justify-content: flex-start;
-    gap: 10px 16px;
+  .site-header .main-nav {
+    order: 3;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
   }
 
-  .main-nav a {
+  .site-header .main-nav a {
+    flex: 0 0 auto;
+    margin-right: 25px;
     font-size: 13px;
+  }
+
+  .site-header .main-nav a:last-child {
+    margin-right: 0;
   }
 
   .hero {

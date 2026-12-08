@@ -215,9 +215,10 @@ h2 em {
     line-height: 1.9;
 }
 
-/* SMALL, ROUNDED INTRO BUTTON */
+/* INTRODUCTION AND TEXT LINKS */
 
-.discover-intro-link , .text-link{
+.discover-intro-link,
+.text-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -232,14 +233,15 @@ h2 em {
     line-height: 1.4;
     white-space: nowrap;
     transition: background 0.2s, transform 0.2s;
-    margin: 40px;
+    margin-top: 20px;
 }
 
 .discover-intro-link span {
     font-size: 14px;
 }
 
-.discover-intro-link:hover {
+.discover-intro-link:hover,
+.text-link:hover {
     background: #17121d;
     transform: translateY(-2px);
 }
@@ -870,27 +872,10 @@ h2 em {
 /* MOBILE */
 
 @media (max-width: 680px) {
- 
-
-  .site-header {
-    position: relative;
-    padding: 15px 6%;
-  }
-
- @media (max-width: 600px) {
-  .main-nav {
-    display: flex;
-    flex-wrap: nowrap;
-    width: 100%;
-    gap: 0 20px;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-
-  .main-nav a {
-    flex: 0 0 auto;
-  }
-}
+    .site-header {
+        position: relative;
+        padding: 15px 6%;
+    }
 
     .discover-intro {
         padding: 45px 6% 30px;
@@ -1017,6 +1002,25 @@ h2 em {
     }
 }
 
+/* SMALL MOBILE NAVIGATION */
+
+@media (max-width: 600px) {
+    .main-nav {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
+        gap: 0 20px;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 5px;
+        scrollbar-width: thin;
+    }
+
+    .main-nav a {
+        flex: 0 0 auto;
+    }
+}
+
 /* SMALL PHONES */
 
 @media (max-width: 380px) {
@@ -1060,5 +1064,3 @@ h2 em {
         transition: none !important;
     }
 }
-
-
