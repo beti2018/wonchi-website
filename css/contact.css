@@ -154,37 +154,42 @@ body {
 
 .contact-socials {
     display: flex;
-    justify-content: flex-end;
-    align-items: flex-start;
-    gap: 22px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 25px;
+    width: 100%;
     margin-top: 30px;
-    flex-wrap: wrap;
 }
 
 .social-item {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    gap: 10px;
-    text-align: center;
+    justify-content: center;
+    gap: 12px;
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
-.social-icon {
+.social-item i {
     width: 48px;
     height: 48px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.5);
     border-radius: 50%;
+    background: #100b14;
     color: #ffffff;
-    background: rgba(16, 11, 20, 0.7);
-    font-size: 21px;
+    font-size: 22px;
 }
 
 .social-item p {
     color: #ffffff;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     margin: 0;
 }
